@@ -11,7 +11,6 @@ jobs:
   tox:
     runs-on: ubuntu-latest
     strategy:
-      max-parallel: 5
       matrix:
         python-version:
         - "3.8"
@@ -20,13 +19,14 @@ jobs:
         - "3.11"
         - "3.12"
         - "3.13"
-        - "pypy3.9"
+        - "3.14"
+        - "3.15"
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
       with:
         submodules: recursive
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install tox
@@ -45,8 +45,3 @@ jobs:
       with:
         name: dist
         path: dist/
-    - uses: codecov/codecov-action@v5
-      with:
-        token: ${{ secrets.CODECOV_TOKEN }}
-        files: ./coverage.xml
-        disable_search: true
