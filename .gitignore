@@ -8,5 +8,3 @@ __pycache__
 coverage.xml
 .tox/
 .cache/
-
-src/hyperframe/_version.py
